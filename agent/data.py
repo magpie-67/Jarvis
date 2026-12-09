@@ -118,7 +118,7 @@ def vault_roots() -> list[Path]:
     raw = os.environ.get("JARVIS_FOLDERS", "").strip()
     if raw:
         return [Path(p).expanduser() for p in raw.split(os.pathsep) if p.strip()]
-    return [Path.home() / "Documents" / "jarvis"]
+    return [ROOT]   # the folder JARVIS lives in (works under OneDrive-synced Documents too)
 
 
 def iter_documents():

@@ -37,7 +37,7 @@ To switch to your real data, set up `.env` and restart:
 
 | Part | What you do | Guide |
 |---|---|---|
-| Your notes | Put them in `Documents\jarvis`, or list folders in `JARVIS_FOLDERS` | (none) |
+| Your notes | Put them in the JARVIS folder, or list other folders in `JARVIS_FOLDERS` | (none) |
 | CRM | Create a read-only JARVIS login in Supabase, then fill the four `SUPABASE_*` lines | `docs/SETUP_CRM.md` |
 | Outlook | Do a one-time app registration, then run `py agent\data.py outlook-login` | `docs/SETUP_MICROSOFT.md` |
 | Voice | Put your ElevenLabs key in `ELEVENLABS_API_KEY` | below |
