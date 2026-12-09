@@ -53,7 +53,7 @@ def _load_env() -> None:
         if v[:1] in ('"', "'") and v[0] in v[1:]:
             v = v[1:v.index(v[0], 1)]            # quoted: kept exactly, # and all
         else:
-            v = re.sub(r"\s+#.*$", "", v)        # unquoted: "1   # comment" -> "1"
+            v = re.sub(r"(^|\s+)#.*$", "", v)    # unquoted: "1   # comment" -> "1", "   # comment" -> ""
         os.environ.setdefault(k.strip(), v)
 
 
