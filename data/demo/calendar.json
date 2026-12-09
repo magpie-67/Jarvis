@@ -1,0 +1,86 @@
+[
+ {
+  "id": "ev-01",
+  "title": "Cold call block (callers)",
+  "with": "Jai, Mia, Tom",
+  "start": "2026-12-09T09:00:00+10:00",
+  "end": "2026-12-09T11:00:00+10:00"
+ },
+ {
+  "id": "ev-02",
+  "title": "Demo: Moreau Tiling Solutions",
+  "with": "Priya Castillo",
+  "start": "2026-12-09T11:00:00+10:00",
+  "end": "2026-12-09T11:30:00+10:00"
+ },
+ {
+  "id": "ev-03",
+  "title": "Check-in: Clearwater Pest Management",
+  "with": "Josh Novak",
+  "start": "2026-12-09T14:00:00+10:00",
+  "end": "2026-12-09T14:30:00+10:00"
+ },
+ {
+  "id": "ev-04",
+  "title": "Sync with Prabh",
+  "with": "Prabh",
+  "start": "2026-12-09T16:00:00+10:00",
+  "end": "2026-12-09T16:30:00+10:00"
+ },
+ {
+  "id": "ev-05",
+  "title": "Demo: Riverside Coffee House",
+  "with": "Owen Castillo",
+  "start": "2026-12-10T10:00:00+10:00",
+  "end": "2026-12-10T10:30:00+10:00"
+ },
+ {
+  "id": "ev-06",
+  "title": "Ads pilot planning",
+  "with": "Prabh",
+  "start": "2026-12-10T13:00:00+10:00",
+  "end": "2026-12-10T14:00:00+10:00"
+ },
+ {
+  "id": "ev-07",
+  "title": "Cold call block (callers)",
+  "with": "Jai, Mia, Tom",
+  "start": "2026-12-11T09:00:00+10:00",
+  "end": "2026-12-11T11:00:00+10:00"
+ },
+ {
+  "id": "ev-08",
+  "title": "Accountant: GST on commission",
+  "with": "Dev Raman",
+  "start": "2026-12-12T15:00:00+10:00",
+  "end": "2026-12-12T15:30:00+10:00"
+ },
+ {
+  "id": "ev-09",
+  "title": "Sync with Prabh",
+  "with": "Prabh",
+  "start": "2026-12-16T16:00:00+10:00",
+  "end": "2026-12-16T16:30:00+10:00"
+ },
+ {
+  "id": "ev-10",
+  "title": "Check-in: Capalaba Cleaning Co",
+  "with": "Ben Patel",
+  "start": "2026-12-18T14:00:00+10:00",
+  "end": "2026-12-18T14:30:00+10:00"
+ },
+ {
+  "id": "ev-11",
+  "title": "Sync with Prabh",
+  "with": "Prabh",
+  "start": "2026-12-23T16:00:00+10:00",
+  "end": "2026-12-23T16:30:00+10:00"
+ },
+ {
+  "id": "ev-12",
+  "title": "Monthly review with Prabh: pipeline + pricing",
+  "with": "Prabh",
+  "start": "2026-12-25T10:00:00+10:00",
+  "end": "2026-12-25T11:00:00+10:00"
+ }
+]

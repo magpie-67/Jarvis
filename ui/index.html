@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<canvas id="graph" aria-label="Knowledge graph"></canvas>
+
+<header id="top">
+  <div class="brand">
+    <h1>J.A.R.V.I.S.</h1>
+    <div class="sub"><span id="company">—</span> · Brisbane</div>
+  </div>
+  <div class="chips">
+    <span class="chip" id="chip-mode">—</span>
+    <span class="chip warn" id="chip-model" title="No language model connected. Routing will use keyword scoring.">Model missing</span>
+    <span class="chip dim" id="chip-voice">Voice</span>
+  </div>
+  <div class="clock">
+    <div class="time"><span id="clock-hm">--:--</span><span class="sec" id="clock-s">00</span></div>
+    <div class="date" id="clock-date">—</div>
+  </div>
+</header>
+<div id="warnings" hidden></div>
+
+<aside id="left" class="panel-col">
+  <section class="panel" id="inspector">
+    <h2>Inspector <span class="h-note" id="insp-type"></span></h2>
+    <div id="insp-body" class="insp-empty">Click a node to open it.<br>Shift-click a second node to trace a path.</div>
+  </section>
+  <section class="panel" id="hubs-panel">
+    <h2>Top hubs</h2>
+    <ol id="hubs"></ol>
+  </section>
+</aside>
+
+<aside id="right" class="panel-col">
+  <section class="panel" id="filters-panel">
+    <h2>Filter <span class="h-note" id="filter-total"></span></h2>
+    <ul id="filters"></ul>
+    <div class="filter-actions"><button id="f-all">All</button><button id="f-none">None</button></div>
+  </section>
+  <section class="panel" id="goals-panel">
+    <h2>Goals <span class="h-note" id="goals-label"></span></h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-period="day" class="on">Day</button>
+      <button role="tab" data-period="week">Week</button>
+      <button role="tab" data-period="month">Month</button>
+    </div>
+    <div id="goals-body"></div>
+  </section>
+  <section class="panel" id="reactor-panel">
+    <h2>Core <span class="h-note" id="reactor-label">idle</span></h2>
+    <canvas id="reactor" width="220" height="220"></canvas>
+    <div class="bars" id="bars" aria-hidden="true"></div>
+  </section>
+</aside>
+
+<section id="transcript" aria-live="polite"><div id="ex-list"></div><div id="caption" hidden></div></section>
+
+<footer id="bottom">
+  <form id="ask" autocomplete="off">
+    <span class="prompt">&gt;</span>
+    <input id="ask-input" type="text" spellcheck="false" aria-label="Ask JARVIS">
+    <span class="badge" id="ask-mode" title="How the last answer was routed">keyword</span>
+  </form>
+  <div class="actions">
+    <button id="btn-mic" disabled data-title="Talk (Space). While JARVIS speaks: cut in. Esc stops.">Mic</button>
+    <button id="btn-standby" disabled data-title="Hands-free: the mic stays open and wakes on “Wake up Jarvis”. Only short phrases are sent to ElevenLabs.">Standby</button>
+    <button id="btn-mute" disabled data-title="Text only: saves ElevenLabs characters">Mute</button>
+    <button id="btn-brief" title="Calendar, unread, what slipped">Brief</button>
+    <button id="btn-plan" title="Five things, ordered by money">Plan</button>
+    <button id="btn-memory" title="What JARVIS has been asked to remember">Memory</button>
+  </div>
+</footer>
+
+<script src="/graph.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
