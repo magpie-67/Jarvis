@@ -4,4 +4,4 @@ type: idea
 
 # Price anchoring on calls
 
-Idea, not decided. Related: [[Meta ads]], [[Cold call script]], [[Landscaping]].
+Idea, not decided. Related: [[Setup fee]], [[Website + SEO plan]], [[Pest Control]].

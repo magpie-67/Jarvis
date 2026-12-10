@@ -4,4 +4,4 @@ type: idea
 
 # Loom video audits
 
-Idea, not decided. Related: [[Pest Control]], [[Google ads]], [[Setup fee]].
+Idea, not decided. Related: [[Mobile Mechanic]], [[Google ads]], [[Plumbing]].

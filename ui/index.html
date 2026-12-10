@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JARVIS</title>
 <link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#03080f">
 </head>
 <body>
 <canvas id="graph" aria-label="Knowledge graph"></canvas>
@@ -56,6 +59,8 @@
     <h2>Core <span class="h-note" id="reactor-label">idle</span></h2>
     <canvas id="reactor" width="220" height="220"></canvas>
     <div class="bars" id="bars" aria-hidden="true"></div>
+    <label class="mic-pick" title="Which microphone JARVIS listens to">Mic
+      <select id="mic-pick"><option value="">Windows default</option></select></label>
   </section>
 </aside>
 

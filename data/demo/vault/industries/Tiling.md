@@ -4,7 +4,7 @@ type: industry
 
 # Tiling
 
-Seasonal: pitch before the busy months.
-Examples on the list: [[Riverside Tiling Solutions]], [[Greenline Tiling]], [[Northside Tile & Grout]].
-Best offer: [[Website + SEO plan]], then [[Google ads]].
+High-value jobs: one extra booking a month pays for the plan.
+Examples on the list: [[Brennan Tiling]], [[Rossi Tiling]].
+Best offer: [[Website + SEO plan]].
 Script notes in [[Objection handling]].

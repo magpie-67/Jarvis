@@ -4,7 +4,7 @@ type: industry
 
 # Removals
 
-High-value jobs: one extra booking a month pays for the plan.
-Examples on the list: [[Jacaranda Removals]], [[Okafor Movers]], [[Southside Movers]], [[Haddad Removals]], [[Toowong Removalists]].
-Best offer: [[Website + SEO plan]], then [[Google ads]].
+Seasonal: pitch before the busy months.
+Examples on the list: [[Holland Park Removals]], [[Northside Removalists]], [[West End Movers]].
+Best offer: [[Website + SEO plan]].
 Script notes in [[Objection handling]].

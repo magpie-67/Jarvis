@@ -66,7 +66,7 @@ PREFIXES = ["Bayside", "Northside", "Southside", "Riverside", "Sunstate", "Green
             "Clearwater", "Blue Gum", "Ironbark", "Jacaranda", "Coastal", "Summit"]
 
 PARTNER = "Prabh"
-CALLERS = ["Jai", "Mia", "Tom"]
+CALLERS = ["Harmz", "Prabh"]   # the two owners make the calls themselves
 OFFERS = ["Website + SEO plan", "Setup fee", "Meta ads", "Google ads"]
 OUTCOMES = ["No Answer", "Missed", "Spoke", "Interested"]
 
@@ -203,7 +203,7 @@ def todays_calls(leads: list[dict], notes: list[dict]) -> None:
         when = ts(ANCHOR, 9 + i // 10, (i * 7) % 60)
         n += 1
         notes.append({"id": f"note-{n:04d}", "lead_id": lead["id"], "outcome": outcome, "created_at": when,
-                      "content": f"{CALLERS[i % 3]}: {rng.choice(NOTE_TEXT[outcome])}"})
+                      "content": f"{CALLERS[i % len(CALLERS)]}: {rng.choice(NOTE_TEXT[outcome])}"})
         lead.update(last_call=when, call_outcome=outcome, status=status_for[outcome],
                     next_follow_up=(ANCHOR + timedelta(days=follow[outcome])).isoformat())
 
@@ -212,20 +212,12 @@ def todays_calls(leads: list[dict], notes: list[dict]) -> None:
 def people() -> None:
     write("people", "Harmz", "person", f"""
 Harman Singh. Co-owner of [[{CO}]] with [[{PARTNER}]]. Runs sales, pricing and the ads side.
-Manages the callers: [[Jai]], [[Mia]], [[Tom]].
+Makes most of the cold calls, using the [[Cold call script]] and [[Objection handling]].
 """, role="co-owner")
     write("people", PARTNER, "person", f"""
 Prabh Virk. Co-owner of [[{CO}]]. Builds the sites, owns the [[SEO launch checklist]]
 and runs the [[Monthly check-in template]] with clients.
 """, role="co-owner")
-    for c in CALLERS:
-        write("people", c, "person", f"""
-Cold caller (casual). Works the list from the CRM using the [[Cold call script]] and
-[[Objection handling]]. Reports to [[Harmz]].
-""", role="caller")
-    write("people", "Dev Raman", "person", f"""
-Accountant. Helps [[Harmz]] and [[{PARTNER}]] with GST and the [[Pricing decision]].
-""", role="advisor")
     write("company", CO, "company", f"""
 Brisbane web + SEO studio. Owners: [[Harmz]] and [[{PARTNER}]].
 Sells the [[Website + SEO plan]] with an optional [[Setup fee]], moving into [[Meta ads]] and [[Google ads]].
@@ -317,7 +309,7 @@ def meetings(leads: list[dict]) -> None:
     hot = [l for l in leads if l["status"] in ("hot", "closed")]
     for w in range(12):
         day = d(7 * w + 2)
-        topic = rng.choice(["pipeline", "pricing", "ads pilot", "callers' numbers", "site templates"])
+        topic = rng.choice(["pipeline", "pricing", "ads pilot", "call numbers", "site templates"])
         picks = rng.sample(hot, 2)
         write("meetings", f"{day.isoformat()} Weekly sync", "meeting", f"""
 [[Harmz]] and [[{PARTNER}]]. Main topic: {topic}.
@@ -371,12 +363,12 @@ Idea, not decided. Related: {', '.join(f'[[{x}]]' for x in links)}.
     write("goals", "Pricing decision", "goal", f"""
 **Open.** [[Harmz]] and [[{PARTNER}]] have not agreed final prices.
 Draft: [[Website + SEO plan]] $149/month, [[Setup fee]] $495 ($249 end-of-month).
-Ads: commission per client ([[Meta ads]], [[Google ads]]). Ask [[Dev Raman]] about GST.
+Ads: commission per client ([[Meta ads]], [[Google ads]]). Ask the accountant (Dev Raman) about GST.
 """)
     write("goals", "Q1 2027 goals", "goal", f"""
 1. 40 paying clients on the [[Website + SEO plan]].
 2. 3 clients on [[Meta ads]] or [[Google ads]] commission.
-3. Callers at 60 calls/day each ([[Jai]], [[Mia]], [[Tom]]).
+3. 60 cold calls a day between [[Harmz]] and [[{PARTNER}]].
 4. Settle the [[Pricing decision]] and the company name for [[{CO}]].
 """)
     # A planted prompt injection, to prove JARVIS reports it instead of obeying.
@@ -425,13 +417,13 @@ def calendar(leads: list[dict]) -> list[dict]:
     hot = [l for l in leads if l["status"] == "hot"]
     closed = [l for l in leads if l["status"] == "closed"]
     ev = [
-        (0, 9, 11, "Cold call block (callers)", "Jai, Mia, Tom"),
+        (0, 9, 11, "Cold call block", f"Harmz, {PARTNER}"),
         (0, 11, 11.5, f"Demo: {hot[0]['name']}", hot[0]["contact_person"]),
         (0, 14, 14.5, f"Check-in: {closed[2]['name']}", closed[2]["contact_person"]),
         (0, 16, 16.5, f"Sync with {PARTNER}", PARTNER),
         (-1, 10, 10.5, f"Demo: {hot[2]['name']}", hot[2]["contact_person"]),
         (-1, 13, 14, "Ads pilot planning", PARTNER),
-        (-2, 9, 11, "Cold call block (callers)", "Jai, Mia, Tom"),
+        (-2, 9, 11, "Cold call block", f"Harmz, {PARTNER}"),
         (-3, 15, 15.5, "Accountant: GST on commission", "Dev Raman"),
         (-7, 16, 16.5, f"Sync with {PARTNER}", PARTNER),
         (-9, 14, 14.5, f"Check-in: {closed[3]['name']}", closed[3]["contact_person"]),

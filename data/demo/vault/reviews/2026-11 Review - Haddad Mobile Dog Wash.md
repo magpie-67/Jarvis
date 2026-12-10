@@ -6,6 +6,6 @@ month: 2026-11
 # 2026-11 Review - Haddad Mobile Dog Wash
 
 Monthly data review for [[Haddad Mobile Dog Wash]] on the [[Website + SEO plan]] ($149/month, draft price).
-Visits: 180. Calls from site: 8. GBP views: 2268.
+Visits: 191. Calls from site: 2. GBP views: 2078.
 Setup fee: waived. Signed before the fee was introduced.
-Reviewed by [[Harmz]]. Next: ask for reviews.
+Reviewed by [[Prabh]]. Next: trial [[Google ads]].

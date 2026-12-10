@@ -4,7 +4,7 @@ type: industry
 
 # Plumbing
 
-Customers search 'near me', so maps ranking is the whole game.
-Examples on the list: [[Coastal Plumbing]], [[Castillo Blocked Drains]], [[Patel Blocked Drains]].
-Best offer: [[Website + SEO plan]], then [[Google ads]].
+High-value jobs: one extra booking a month pays for the plan.
+Examples on the list: [[Brennan Plumbing]], [[Coastal Plumbing]], [[Carseldine Plumbing & Gas]].
+Best offer: [[Website + SEO plan]].
 Script notes in [[Objection handling]].

@@ -4,7 +4,7 @@ type: industry
 
 # Cleaning
 
-High-value jobs: one extra booking a month pays for the plan.
-Examples on the list: [[Sunnybank Clean Team]], [[Greenline Clean Team]], [[Sunnybank Office Cleaning]], [[Tanaka Clean Team]], [[Sunnybank Home Cleaning]].
-Best offer: [[Website + SEO plan]].
+Most have no site at all, only a Facebook page.
+Examples on the list: [[Sunnybank Clean Team]], [[Summit Cleaning Co]], [[New Farm Home Cleaning]], [[Capalaba Cleaning Co]].
+Best offer: [[Website + SEO plan]], then [[Google ads]].
 Script notes in [[Objection handling]].

@@ -6,6 +6,6 @@ month: 2026-10
 # 2026-10 Review - Carseldine Plumbing & Gas
 
 Monthly data review for [[Carseldine Plumbing & Gas]] on the [[Website + SEO plan]] ($149/month, draft price).
-Visits: 325. Calls from site: 14. GBP views: 1334.
+Visits: 722. Calls from site: 34. GBP views: 307.
 
-Reviewed by [[Harmz]]. Next: add suburb pages.
+Reviewed by [[Prabh]]. Next: trial [[Google ads]].

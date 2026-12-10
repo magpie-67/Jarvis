@@ -4,7 +4,7 @@ type: industry
 
 # Physio
 
-Seasonal: pitch before the busy months.
-Examples on the list: [[Novak Physio]], [[Wynnum Physiotherapy]], [[Wynnum Physio]].
+Most have no site at all, only a Facebook page.
+Examples on the list: [[Riverside Physiotherapy]], [[Novak Physio]].
 Best offer: [[Website + SEO plan]].
 Script notes in [[Objection handling]].

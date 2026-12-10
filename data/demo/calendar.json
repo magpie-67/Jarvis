@@ -1,8 +1,8 @@
 [
  {
   "id": "ev-01",
-  "title": "Cold call block (callers)",
-  "with": "Jai, Mia, Tom",
+  "title": "Cold call block",
+  "with": "Harmz, Prabh",
   "start": "2026-12-09T09:00:00+10:00",
   "end": "2026-12-09T11:00:00+10:00"
  },
@@ -43,8 +43,8 @@
  },
  {
   "id": "ev-07",
-  "title": "Cold call block (callers)",
-  "with": "Jai, Mia, Tom",
+  "title": "Cold call block",
+  "with": "Harmz, Prabh",
   "start": "2026-12-11T09:00:00+10:00",
   "end": "2026-12-11T11:00:00+10:00"
  },

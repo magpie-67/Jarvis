@@ -4,7 +4,7 @@ type: industry
 
 # Dog Grooming
 
-Customers search 'near me', so maps ranking is the whole game.
-Examples on the list: [[Everton Park Dog Grooming]], [[Blue Gum Mobile Dog Wash]], [[Sunstate Mobile Dog Wash]], [[Tanaka Pet Spa]].
+High-value jobs: one extra booking a month pays for the plan.
+Examples on the list: [[Tanaka Dog Grooming]], [[Castillo Pet Spa]], [[Clearwater Pet Spa]], [[Ferreira Mobile Dog Wash]].
 Best offer: [[Website + SEO plan]].
 Script notes in [[Objection handling]].

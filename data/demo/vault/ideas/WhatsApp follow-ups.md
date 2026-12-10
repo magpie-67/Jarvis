@@ -4,4 +4,4 @@ type: idea
 
 # WhatsApp follow-ups
 
-Idea, not decided. Related: [[Plumbing]], [[Website + SEO plan]], [[Meta ads]].
+Idea, not decided. Related: [[Meta ads]], [[Harmz]], [[Mobile Mechanic]].

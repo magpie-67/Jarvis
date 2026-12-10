@@ -4,4 +4,4 @@ type: idea
 
 # Google Business Profile audit offer
 
-Idea, not decided. Related: [[Landscaping]], [[Setup fee]], [[Website + SEO plan]].
+Idea, not decided. Related: [[Prabh]], [[Pest Control]], [[Setup fee]].

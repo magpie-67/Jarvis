@@ -295,9 +295,39 @@
     }
     async function mic() {
       if (stream) return;
-      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      const want = localStorage.jarvisMic || "";
+      const opts = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: want ? { ...opts, deviceId: { exact: want } } : opts }); }
+      catch (e) {
+        if (!want || e.name === "NotAllowedError") throw e;
+        localStorage.jarvisMic = "";                     // the chosen mic is gone: fall back to the default
+        stream = await navigator.mediaDevices.getUserMedia({ audio: opts });
+      }
       micAn = ctx.createAnalyser(); micAn.fftSize = 1024; micAn.smoothingTimeConstant = 0.6;
       ctx.createMediaStreamSource(stream).connect(micAn);
+      silentMs = 0; silentWarned = false;
+      listMics();
+    }
+    // Which mic is in use, and a picker for the others (labels only appear once access is allowed).
+    let silentMs = 0, silentWarned = false;
+    const micName = () => stream?.getAudioTracks()[0]?.label || "your mic";
+    async function listMics() {
+      const sel = $("#mic-pick");
+      let devs = [];
+      try { devs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "audioinput"); } catch { return; }
+      sel.innerHTML = `<option value="">Windows default</option>` + devs.filter((d) => d.deviceId && d.deviceId !== "default" && d.deviceId !== "communications")
+        .map((d, i) => `<option value="${esc(d.deviceId)}">${esc(d.label || `Microphone ${i + 1}`)}</option>`).join("");
+      sel.value = localStorage.jarvisMic && [...sel.options].some((o) => o.value === localStorage.jarvisMic) ? localStorage.jarvisMic : "";
+      sel.title = `Listening with: ${micName()}`;
+    }
+    // Switch mic: close the old one; the next recording opens the new one.
+    async function pickMic(id) {
+      localStorage.jarvisMic = id;
+      const was = state;
+      if (rec && rec.state !== "inactive") stopRec(true);
+      stream?.getTracks().forEach((t) => t.stop()); stream = null; micAn = null;
+      if (was === "standby" || was === "listening") setTimeout(() => record(was === "standby" ? "wake" : "turn"), 100);
+      else { try { await audioCtx(); await mic(); deafen(); } catch {} }
     }
     // Deaf means deaf: the track is switched off, not just ignored.
     const deafen = () => stream?.getAudioTracks().forEach((t) => (t.enabled = false));
@@ -407,6 +437,12 @@
         else if (t.mode === "turn" && now - t.t0 > MAX_TURN_MS) stopRec(false);
         else if (t.mode === "wake" && !t.heard && now - t.t0 > WAKE_ROLL_MS) stopRec(false);      // roll over
         else if (t.mode === "wake" && t.heard && now - t.heard > WAKE_MAX_PHRASE_MS) { t.heard = 0; stopRec(false); } // too long: drop
+        // A mic that sends pure silence (blocked by Windows, muted, or the wrong device) says so.
+        silentMs = r < 0.0004 ? silentMs + LEVEL_MS : 0;
+        if (silentMs >= 4000 && !silentWarned) {
+          silentWarned = true;
+          warn(`“${micName()}” is sending no sound at all. Pick another mic under Core, or check Windows Settings → Privacy & security → Microphone, and that the mic isn't muted.`);
+        }
         Reactor.level(Math.min(1, r * 8) * (state === "standby" ? 0.4 : 1), bands(micAn));
       } else if (state === "speaking" && outAn) {
         Reactor.level(Math.min(1, rms(outAn) * 6), bands(outAn));
@@ -501,6 +537,8 @@
       if (!ready) warn(why);
       else if (quota && quota.limit && quota.used / quota.limit > 0.9) warn(`ElevenLabs: ${quota.used} of ${quota.limit} characters used this month. Mute to save the rest.`);
       setMuted(muted); setStandby(standby && ready);
+      $("#mic-pick").onchange = (e) => { pickMic(e.target.value); e.target.blur(); };
+      listMics();
     }
     // Space or the Mic button: listen now; while listening, end the turn; while speaking, cut in.
     function toggle() {

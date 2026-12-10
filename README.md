@@ -23,6 +23,24 @@ At startup it prints, and shows on screen, each of these:
 - your voice allowance
 - whether every guardrail check passed
 
+### As an app on your taskbar (Windows)
+
+Run this once from the jarvis folder:
+
+```bash
+py tools\install_app.py
+```
+
+It makes a **JARVIS** shortcut, with its own icon, in the Start menu and on the desktop. To pin it,
+go to Start → All apps → JARVIS, right-click it, and choose Pin to taskbar. Pin the shortcut, not
+the open window: the window alone would open without the server behind it.
+
+Clicking it starts the server with no black window and opens JARVIS in its own window (Edge, or
+Chrome if there's no Edge). Closing the window stops the server. First start takes a few seconds
+while it indexes. The server's output goes to `%LOCALAPPDATA%\JARVIS\jarvis.log`. The window keeps its
+own browser profile in `%LOCALAPPDATA%\JARVIS\window`, so you only allow the mic once. Neither is in
+your folders. To remove the app, delete the two shortcuts.
+
 ## Demo vs your real data
 
 JARVIS starts in **demo mode**: about 180 invented Brisbane leads, notes, an inbox and a calendar.
@@ -103,7 +121,8 @@ Forgetting a memory moves it to `memory/forgotten/`; nothing is deleted. To rest
 ```
 agent/      server (main.py), the only real-data reader (data.py), the only writer (memory.py),
             tools.py, brain.py (conversation), voice.py, guardrails.py, prompt.md
-ui/         index.html, app.js, graph.js, styles.css
+ui/         index.html, app.js, graph.js, styles.css, app icon + manifest
+JARVIS.pyw  the desktop-app launcher (tools/install_app.py makes its shortcuts)
 data/       demo fixtures + generate_demo.py (fixed seed)
 memory/     your saved facts and goals.md (live mode; gitignored)
 docs/       CRM and Microsoft setup guides
@@ -116,6 +135,12 @@ CLAUDE.md   who you are and how JARVIS should treat you; also notes for anyone e
   persists, the flag is on the account: contact ElevenLabs support or upgrade. Typing still works.
 - **Mic doesn't work**: open http://127.0.0.1:7777 in Chrome or Edge, and allow the microphone
   when asked. After a browser restart, standby needs one click anywhere before it listens.
+  While it's listening, the bars in the Core panel should move with your voice. If they don't,
+  pick a different mic in the **Mic** list under Core. JARVIS also warns you on screen if the mic
+  is sending no sound at all. That usually means Windows is blocking it: open Settings → Privacy &
+  security → Microphone, and turn on both "Microphone access" and "Let desktop apps access your
+  microphone". Or the mic is muted, or it's the wrong device (for example, a headset that isn't
+  plugged in).
 - **Port in use**: set `JARVIS_PORT=7778` in `.env`.
 - **A guardrail check failed**: JARVIS still runs but shows the failure in red. Run
   `py agent\guardrails.py` to see which rule broke and where.

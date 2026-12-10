@@ -211,3 +211,7 @@ a.crow:hover { border-left-color: var(--accent); background: rgba(92,200,255,.05
 #caption.standby { color: var(--ok); border-color: rgba(95,212,160,.3); opacity: .8; }
 #btn-standby.on { color: var(--ok); border-color: rgba(95,212,160,.6); }
 .panel { scrollbar-width: thin; scrollbar-color: rgba(86,196,255,.3) transparent; }
+
+.mic-pick { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 11px; color: var(--dim, #7f93a8); }
+.mic-pick select { flex: 1; min-width: 0; background: transparent; color: inherit; border: 1px solid rgba(120,160,200,.25); border-radius: 4px; padding: 2px 4px; font: inherit; }
+.mic-pick select option { background: #07111c; }
